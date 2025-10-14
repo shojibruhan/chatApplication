@@ -1,5 +1,9 @@
 const express = require("express");
-const { getUsers, addUser } = require("../controller/usersController");
+const {
+  getUsers,
+  addUser,
+  removeUser,
+} = require("../controller/usersController");
 const decorateHtmlResponse = require("../middlewares/common/decorateHtmlResponse");
 const avaterUpload = require("../middlewares/users/avaterUpload");
 const {
@@ -19,5 +23,5 @@ router.post(
   addUserValidationHandler,
   addUser
 );
-
+router.delete("/:id", removeUser);
 module.exports = router;

@@ -1,9 +1,17 @@
 const bcrypt = require("bcrypt");
 // get user page
 const User = require("../models/People");
-
-const getUsers = (req, res, next) => {
-  res.render("users");
+const unlink = require("fs");
+const path = require("path");
+const getUsers = async (req, res, next) => {
+  try {
+    const users = await User.find();
+    res.render("users", {
+      users: users,
+    });
+  } catch (err) {
+    next(err);
+  }
 };
 
 // add user
@@ -42,7 +50,36 @@ const addUser = async (req, res, next) => {
   }
 };
 
+const removeUser = async (req, res, next) => {
+  try {
+    const user = await User.findByIdAndDelete({
+      _id: req.params.id,
+    });
+    // remove avatar if any
+    if (user.avatar) {
+      unlink(
+        path.join(__dirname, `../../public/uploads/avatars/${filename}`),
+        (err) => {
+          if (err) console.log(err);
+        }
+      );
+    }
+    res.status(200).json({
+      message: "User was removed successfully",
+    });
+  } catch (err) {
+    res.status(500).json({
+      errors: {
+        common: {
+          msg: "Could not delete the user.",
+        },
+      },
+    });
+  }
+};
+
 module.exports = {
   getUsers,
   addUser,
+  removeUser,
 };
