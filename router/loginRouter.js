@@ -1,9 +1,23 @@
 const express = require("express");
-const { getLogIn } = require("../controller/loginController");
+const { getLogIn, login } = require("../controller/loginController");
 const decorateHtmlResponse = require("../middlewares/common/decorateHtmlResponse");
+const {
+  doLoginValidators,
+  doLoginValidationHandler,
+} = require("../middlewares/login/loginValidators");
 const router = express.Router();
 
+// set page title
+const page_title = "Login";
 // log in page
-router.get("/", decorateHtmlResponse("Login"), getLogIn);
+router.get("/", decorateHtmlResponse(page_title), getLogIn);
+
+router.post(
+  "/",
+  decorateHtmlResponse(page_title),
+  doLoginValidators,
+  doLoginValidationHandler,
+  login
+);
 
 module.exports = router;
