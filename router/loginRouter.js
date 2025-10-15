@@ -1,5 +1,5 @@
 const express = require("express");
-const { getLogIn, login } = require("../controller/loginController");
+const { getLogIn, login, logout } = require("../controller/loginController");
 const decorateHtmlResponse = require("../middlewares/common/decorateHtmlResponse");
 const {
   doLoginValidators,
@@ -19,5 +19,7 @@ router.post(
   doLoginValidationHandler,
   login
 );
+
+router.delete("/", logout);
 
 module.exports = router;

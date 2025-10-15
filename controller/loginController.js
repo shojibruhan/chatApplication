@@ -67,7 +67,12 @@ const login = async (req, res, next) => {
   }
 };
 
+const logout = (req, res) => {
+  res.clearCookie(process.env.COOKIE_NAME);
+  res.send("logged Our");
+};
 module.exports = {
   getLogIn,
   login,
+  logout,
 };
