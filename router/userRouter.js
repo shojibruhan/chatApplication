@@ -10,14 +10,16 @@ const {
   addUserValidator,
   addUserValidationHandler,
 } = require("../middlewares/users/userValidator");
+const { checkLogin } = require("../middlewares/common/checkLogin");
 const router = express.Router();
 
 // log in page
-router.get("/", decorateHtmlResponse("User"), getUsers);
+router.get("/", decorateHtmlResponse("User"), checkLogin, getUsers);
 
 // add user
 router.post(
   "/",
+  checkLogin,
   avaterUpload,
   addUserValidator,
   addUserValidationHandler,
